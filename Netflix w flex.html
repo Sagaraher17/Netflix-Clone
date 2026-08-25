@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix Clone</title>
+
+<style>
+
+/* ================= BOX MODEL ================= */
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#000;
+    color:white;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+/* ================= HERO BACKGROUND ================= */
+.hero{
+    height:700px;
+    position:relative;
+
+    background-image:
+    linear-gradient(rgba(0,0,0,.68),rgba(0,0,0,.85)),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=80");
+
+    background-size:cover;
+    background-position:center;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:90px;
+    padding:25px 9%;
+}
+
+/* LOGO */
+.logo{
+    display:inline-block;
+    color:#e50914;
+    font-size:45px;
+    font-weight:bold;
+    letter-spacing:-4px;
+}
+
+/* RIGHT BUTTONS */
+.right{
+    float:right;
+}
+
+/* LANGUAGE */
+.language{
+    background:rgba(0,0,0,.5);
+    color:white;
+    border:1px solid #aaa;
+    border-radius:5px;
+    padding:10px 18px;
+    margin-right:10px;
+    font-size:16px;
+}
+
+/* SIGN IN */
+.signin{
+    background:#e50914;
+    color:white;
+    border:0;
+    border-radius:5px;
+    padding:11px 20px;
+    font-size:16px;
+    font-weight:bold;
+}
+
+/* ================= CENTER CONTENT ================= */
+.hero-content{
+    position:absolute;
+    top:270px;
+    left:50%;
+    transform:translateX(-50%);
+    width:760px;
+    text-align:center;
+}
+
+.hero-content h1{
+    font-size:58px;
+    margin:0 0 20px;
+    line-height:1.15;
+}
+
+.hero-content h2{
+    font-size:24px;
+    margin:10px 0 35px;
+}
+
+.hero-content p{
+    font-size:18px;
+}
+
+/* EMAIL */
+.email{
+    width:410px;
+    height:62px;
+    padding:18px;
+    border:1px solid #777;
+    border-radius:4px;
+    background:rgba(0,0,0,.65);
+    color:white;
+    font-size:17px;
+}
+
+/* GET STARTED */
+.start{
+    height:62px;
+    padding:0 34px;
+    margin-left:6px;
+    border:0;
+    border-radius:4px;
+    background:#e50914;
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* ================= SECTIONS ================= */
+.section{
+    padding:55px 9%;
+}
+
+.section h2{
+    font-size:30px;
+    margin-bottom:25px;
+}
+
+/* ================= TRENDING ================= */
+.movie{
+    width:18%;
+    height:280px;
+    display:inline-block;
+    vertical-align:top;
+    margin-right:1.5%;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.movie:last-child{
+    margin-right:0;
+}
+
+.movie img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* ================= REASONS ================= */
+.reason{
+    width:24%;
+    height:300px;
+    display:inline-block;
+    vertical-align:top;
+    margin-right:1%;
+    padding:25px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#1b2145,#241329);
+}
+
+.reason:last-child{
+    margin-right:0;
+}
+
+.reason h3{
+    font-size:26px;
+    margin-top:0;
+}
+
+.reason p{
+    color:#c8c8c8;
+    font-size:17px;
+    line-height:1.4;
+}
+
+/* ================= FAQ ================= */
+.faq{
+    width:100%;
+    height:92px;
+    margin-bottom:8px;
+    padding:28px 25px;
+    background:#2d2d2d;
+    font-size:24px;
+}
+
+.plus{
+    float:right;
+    font-size:38px;
+    line-height:25px;
+}
+
+/* ================= BOTTOM EMAIL ================= */
+.bottom{
+    padding:45px 9%;
+    text-align:center;
+}
+
+.bottom p{
+    font-size:18px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    padding:45px 9%;
+    color:#aaa;
+}
+
+.column{
+    width:24%;
+    display:inline-block;
+    vertical-align:top;
+}
+
+.column p{
+    text-decoration:underline;
+    margin:18px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+
+        <!-- NETFLIX LOGO -->
+        <div class="logo">NETFLIX</div>
+
+        <!-- LANGUAGE + SIGN IN -->
+        <div class="right">
+            <button class="language">English ▼</button>
+            <button class="signin">Sign In</button>
+        </div>
+
+    </div>
+
+    <!-- CENTER TEXT -->
+    <div class="hero-content">
+
+        <h1>Unlimited movies,<br>shows, and more</h1>
+
+        <h2>Starts at ₹149. Cancel at any time.</h2>
+
+        <p>Ready to watch? Enter your email to create or restart your membership.</p>
+
+        <input class="email" type="email" placeholder="Email address">
+
+        <button class="start">Get Started ❯</button>
+
+    </div>
+
+</div>
+
+<!-- ================= TRENDING ================= -->
+<div class="section">
+
+<h2>Trending Now</h2>
+
+<div class="movie"><img src="https://picsum.photos/300/450?1"></div>
+<div class="movie"><img src="https://picsum.photos/300/450?2"></div>
+<div class="movie"><img src="https://picsum.photos/300/450?3"></div>
+<div class="movie"><img src="https://picsum.photos/300/450?4"></div>
+<div class="movie"><img src="https://picsum.photos/300/450?5"></div>
+
+</div>
+
+<!-- ================= REASONS ================= -->
+<div class="section">
+
+<h2>More reasons to join</h2>
+
+<div class="reason">
+<h3>Enjoy on your TV</h3>
+<p>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+</div>
+
+<div class="reason">
+<h3>Download your shows to watch offline</h3>
+<p>Save your favourites easily and always have something to watch.</p>
+</div>
+
+<div class="reason">
+<h3>Watch everywhere</h3>
+<p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+</div>
+
+<div class="reason">
+<h3>Create profiles for kids</h3>
+<p>Send kids on adventures with their favourite characters in a space made just for them.</p>
+</div>
+
+</div>
+
+<!-- ================= FAQ ================= -->
+<div class="section">
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq">What is Netflix? <span class="plus">+</span></div>
+<div class="faq">How much does Netflix cost? <span class="plus">+</span></div>
+<div class="faq">Where can I watch? <span class="plus">+</span></div>
+<div class="faq">How do I cancel? <span class="plus">+</span></div>
+<div class="faq">What can I watch on Netflix? <span class="plus">+</span></div>
+<div class="faq">Is Netflix good for kids? <span class="plus">+</span></div>
+
+</div>
+
+<!-- ================= BOTTOM EMAIL ================= -->
+<div class="bottom">
+
+<p>Ready to watch? Enter your email to create or restart your membership.</p>
+
+<input class="email" type="email" placeholder="Email address">
+
+<button class="start">Get Started ❯</button>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+
+<p>Questions? Call 000-800-919-1743</p>
+
+<div class="column">
+<p>FAQ</p>
+<p>Investor Relations</p>
+<p>Privacy</p>
+<p>Speed Test</p>
+</div>
+
+<div class="column">
+<p>Help Centre</p>
+<p>Jobs</p>
+<p>Cookie Preferences</p>
+<p>Legal Notices</p>
+</div>
+
+<div class="column">
+<p>Account</p>
+<p>Ways to Watch</p>
+<p>Corporate Information</p>
+<p>Only on Netflix</p>
+</div>
+
+<div class="column">
+<p>Media Centre</p>
+<p>Terms of Use</p>
+<p>Contact Us</p>
+</div>
+
+<p>Netflix India</p>
+
+</footer>
+
+</body>
+</html>
